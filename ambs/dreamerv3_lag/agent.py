@@ -308,9 +308,7 @@ class ImagActorCritic(nj.Module):
         psi = jnp.where(cond > 0.0,
                       lambd * obj + mult / 2.0 * obj ** 2,
                       -1.0/(2.0 * mult) * lambd ** 2)
-        # Use max for clip here?
-        self.penalty_mult.write(jnp.maximum(mult * (self.penalty_pow + 1.0), 1.0))
-        #self.penalty_mult.write(jnp.clip(mult * (self.penalty_pow + 1.0), mult, 1.0))
+        self.penalty_mult.write(jnp.clip(mult * (self.penalty_pow + 1.0), mult, 1.0))
         metrics.update({
           'lagrange_multiplier': lambd,
           'penalty_multiplier': mult,

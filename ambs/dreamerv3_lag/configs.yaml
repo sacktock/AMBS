@@ -102,7 +102,7 @@ defaults:
   disag_models: 8
 
   # Constrained Policy Optimisation
-  penalty_mult: 5e-9
+  penalty_mult: 1.0
   lagrange_mult: 0.01
   penalty_pow: 1e-6
   cost_threshold: 1.0
