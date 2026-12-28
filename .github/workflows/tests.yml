@@ -58,6 +58,9 @@ jobs:
       PYOPENGL_PLATFORM: osmesa
       MUJOCO_PY_MUJOCO_PATH: /home/runner/.mujoco/mujoco210
       LD_LIBRARY_PATH: /home/runner/.mujoco/mujoco210/bin
+      # GCC 14+ rejects mujoco-py's cymj.c (MuJoCo 2.1 nested anonymous structs)
+      # with -Wincompatible-pointer-types; mujoco-py may also rebuild on import.
+      CFLAGS: -Wno-error=incompatible-pointer-types
     steps:
       - uses: actions/checkout@v5
       - name: Install uv
