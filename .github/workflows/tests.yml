@@ -90,7 +90,7 @@ jobs:
           tar -xzf /tmp/mujoco210.tar.gz -C "$HOME/.mujoco"
           git init /tmp/safety-gym
           git -C /tmp/safety-gym remote add origin https://github.com/sacktock/safety-gym.git
-          git -C /tmp/safety-gym fetch --depth 1 origin 227396a721ea03e4ee6e2223faf34df878270208
+          git -C /tmp/safety-gym fetch --depth 1 origin 74de33e1fc8b855eb5db17f349106e7f85630eef
           git -C /tmp/safety-gym checkout FETCH_HEAD
           # mujoco-py imports these from setup.py during the wheel build, before
           # install_requires is installed. --no-build-isolation only sees the venv.
@@ -103,7 +103,7 @@ jobs:
             "joblib>=0.14.0" \
             "xmltodict>=0.12.0"
           uv pip install --no-build-isolation \
-            "mujoco-py @ git+https://github.com/sacktock/mujoco-py.git@06c964d50e9acd2b0130be35c434441a574c905b"
+            "mujoco-py @ git+https://github.com/sacktock/mujoco-py.git@111cdaf76f3373b3534b6ddb0218756a8a088ba2"
           uv pip install --no-deps -e /tmp/safety-gym
       - name: Run smoke
         run: |
